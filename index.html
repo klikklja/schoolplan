@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f8fe" />
+  <meta name="description" content="SchoolPlan — школьный планер с расписанием, домашними заданиями, календарём и таймером занятий." />
+  <title>SchoolPlan — мой школьный помощник</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-theme="light" data-accent="violet">
+  <noscript>Для работы SchoolPlan необходимо включить JavaScript в браузере.</noscript>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Основное меню">
+      <div class="brand"><span class="brand-mark" data-icon="graduation"></span><div class="brand-words"><strong>SchoolPlan</strong><small>мой школьный помощник</small></div></div>
+      <div class="sidebar-section-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="sidebar-nav" aria-label="Разделы приложения">
+        <button type="button" class="nav-link is-active" data-view="overview"><span data-icon="grid"></span><span>Главная</span></button>
+        <button type="button" class="nav-link" data-view="schedule"><span data-icon="calendar"></span><span>Расписание</span></button>
+        <button type="button" class="nav-link" data-view="tasks"><span data-icon="checklist"></span><span>Домашние задания</span></button>
+        <button type="button" class="nav-link" data-view="calendar"><span data-icon="calendar-days"></span><span>Календарь событий</span></button>
+        <button type="button" class="nav-link" data-view="focus"><span data-icon="timer"></span><span>Таймер занятий</span></button>
+        <button type="button" class="nav-link" data-view="achievements"><span data-icon="award"></span><span>Мои достижения</span></button>
+      </nav>
+      <div class="sidebar-section-label second-label">МОЙ ПРОФИЛЬ</div>
+      <nav class="sidebar-nav" aria-label="Настройки">
+        <button type="button" class="nav-link" data-view="settings"><span data-icon="settings"></span><span>Настройки</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip"><span class="tip-icon" data-icon="sparkles"></span><strong>Маленькие шаги — большие результаты!</strong><span>Планируй день и отмечай выполненные задания.</span></div>
+      <div class="sidebar-footer"><span data-icon="shield"></span><span>Данные хранятся на этом устройстве</span></div>
+    </aside>
+
+    <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="icon-button menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><span data-icon="menu"></span></button><div class="breadcrumbs">SchoolPlan <span>/</span> <strong id="breadcrumb">Главная</strong></div></div>
+        <div class="topbar-right"><span class="today-chip" id="todayChip"></span><button type="button" class="icon-button" data-action="quick-theme" title="Переключить оформление" aria-label="Переключить оформление"><span data-icon="moon"></span></button><button type="button" class="profile-button" data-view="settings" title="Открыть настройки" aria-label="Открыть настройки профиля"><span id="profileInitial">У</span></button></div>
+      </header>
+      <main class="content" id="mainContent" tabindex="-1">
+        <section class="page is-visible" id="page-overview" data-page="overview" aria-label="Главная"><div id="overviewContent"></div></section>
+        <section class="page" id="page-schedule" data-page="schedule" aria-label="Расписание"><div id="scheduleContent"></div></section>
+        <section class="page" id="page-tasks" data-page="tasks" aria-label="Домашние задания"><div id="tasksContent"></div></section>
+        <section class="page" id="page-calendar" data-page="calendar" aria-label="Календарь событий"><div id="calendarContent"></div></section>
+        <section class="page" id="page-focus" data-page="focus" aria-label="Таймер занятий"><div id="focusContent"></div></section>
+        <section class="page" id="page-achievements" data-page="achievements" aria-label="Мои достижения"><div id="achievementsContent"></div></section>
+        <section class="page" id="page-settings" data-page="settings" aria-label="Настройки"><div id="settingsContent"></div></section>
+        <footer class="site-footer">SchoolPlan · Учебный проект по информатике · Сделано с заботой о школьниках <span>✦</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="editorDialog" class="editor-dialog" aria-labelledby="dialogTitle">
+    <form id="editorForm" class="editor-form">
+      <div class="dialog-header"><div><span class="dialog-overline">SCHOOLPLAN</span><h2 id="dialogTitle">Добавить</h2></div><button type="button" class="icon-button" data-action="close-dialog" aria-label="Закрыть"><span data-icon="x"></span></button></div>
+      <div id="editorFields" class="form-fields"></div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-action="close-dialog">Отмена</button><button type="submit" class="btn btn-primary" id="saveFormButton"><span data-icon="check"></span> Сохранить</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <input id="importInput" type="file" accept=".json,application/json" hidden />
+</body>
+</html>
